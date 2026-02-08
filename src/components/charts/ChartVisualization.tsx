@@ -157,8 +157,8 @@ export function ChartVisualization({ goals }: ChartVisualizationProps) {
               borderRadius: "8px",
               color: "#fff",
             }}
-            formatter={(value: number, name: string) => [
-              formatCurrency(value, "USD"),
+            formatter={(value, name) => [
+              formatCurrency(typeof value === "number" ? value : 0, "USD"),
               name,
             ]}
           />
